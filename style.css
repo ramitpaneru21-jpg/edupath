@@ -1,0 +1,162 @@
+/* 1. Reset default browser spacing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. Soft gradient background for the whole window */
+html {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 50%, #dbeafe 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* 3. Clean, centered white card container for every page */
+body {
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #1e293b;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    line-height: 1.7;
+}
+
+/* 4. Typography & Headings */
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #1d4ed8, #4f46e5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 24px;
+    color: #0f172a;
+    margin-top: 36px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+h3 {
+    font-size: 20px;
+    color: #1d4ed8;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 17px;
+    color: #475569;
+    margin-bottom: 20px;
+}
+
+/* 5. Organized Grid for Subject Cards & Topic Lists */
+ul {
+    list-style: none;
+    margin: 24px 0 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+li {
+    background-color: #f8fafc;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* Plain list items (study notes & examples) */
+li:not(:has(a)) {
+    padding: 16px 20px;
+    font-weight: 500;
+    color: #334155;
+    border-left: 4px solid #3b82f6;
+}
+
+/* Clickable Subject Links */
+li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    color: #1e3a8a;
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Adds a subtle arrow inside each clickable subject card */
+li a::after {
+    content: "→";
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+li:has(a):hover {
+    transform: translateY(-4px);
+    border-color: #3b82f6;
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.16);
+}
+
+li a:hover {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+li a:hover::after {
+    transform: translateX(4px);
+}
+
+/* 6. Polished Buttons & Back Links */
+button,
+a[href="subjects.html"],
+a[href="index.html"] {
+    display: inline-block;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+a[href="subjects.html"]:hover,
+a[href="index.html"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38);
+}
+
+/* 7. Mobile-friendly spacing */
+@media (max-width: 600px) {
+    html {
+        padding: 16px 12px;
+    }
+
+    body {
+        padding: 28px 20px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
